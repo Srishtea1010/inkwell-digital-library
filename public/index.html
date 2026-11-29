@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Welcome to INKWELL — explore books, academic resources, manga and comics in one thoughtfully curated digital library.">
+
+    <meta name="theme-color" content="#F7F5F0">
+
+    <title>INKWELL — Your Universe of Stories</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="/" class="brand" aria-label="INKWELL homepage">
+            <span class="brand-icon">i.</span>
+
+            <span class="brand-text">
+                <strong>INKWELL</strong>
+                <small>DIGITAL LIBRARY</small>
+            </span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/" class="active">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="books.html">Books</a>
+            <a href="manga.html">Manga &amp; Comics</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="books.html" class="register-btn">Explore Library ↗</a>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    A LITTLE SPACE FOR BIG IMAGINATIONS
+                </p>
+
+                <h1>
+                    Every page holds
+                    <br>
+                    <span>a universe.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover stories that stay with you, knowledge
+                    that moves you forward, and worlds you never
+                    knew you needed to explore.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="books.html" class="primary-btn">
+                        Explore the Library <span>↗</span>
+                    </a>
+
+                    <a href="#about" class="secondary-btn">
+                        Get to know us
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div class="stat-item">
+                        <strong id="bookStat">—</strong>
+                        <span>Books to discover</span>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="stat-item">
+                        <strong>10+</strong>
+                        <span>Reading categories</span>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="stat-item">
+                        <strong>∞</strong>
+                        <span>Worlds to explore</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <aside class="hero-quote">
+                <span class="quote-decoration">“</span>
+
+                <blockquote>
+                    Between the pages,
+                    anything is possible.
+                </blockquote>
+
+                <cite>THE INKWELL PHILOSOPHY</cite>
+            </aside>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <section class="search-section" id="search">
+
+            <div class="search-panel">
+
+                <div class="search-heading">
+
+                    <p class="eyebrow">YOUR NEXT DISCOVERY STARTS HERE</p>
+
+                    <h2>
+                        What are you
+                        <span>looking for?</span>
+                    </h2>
+
+                    <p>
+                        A novel, a new subject, or an entirely different world?
+                        Let's find it.
+                    </p>
+
+                </div>
+
+                <form class="search-form" id="searchForm">
+
+                    <input
+                        type="search"
+                        id="bookSearch"
+                        placeholder="Search titles, authors, subjects or genres..."
+                        aria-label="Search the library"
+                        autocomplete="off">
+
+                    <button type="submit">
+                        Search →
+                    </button>
+
+                </form>
+
+                <div class="popular-searches">
+
+                    <span>TRY EXPLORING:</span>
+
+                    <a href="books.html?category=Romance">Romance</a>
+                    <a href="books.html?category=Fiction">Fiction</a>
+                    <a href="books.html?category=Crime%20%26%20Mystery">Mystery</a>
+                    <a href="books.html?category=Psychology%20%26%20Philosophy">Psychology</a>
+                    <a href="manga.html">Manga &amp; Comics</a>
+
+                </div>
+
+                <p
+                    class="search-message"
+                    id="searchMessage"
+                    aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories-section" id="categories">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">A WORLD OF POSSIBILITIES</p>
+
+                    <h2>
+                        Explore by
+                        <span>interest.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        However you like to read, there's a little
+                        something waiting for you here.
+                    </p>
+                </div>
+
+                <a href="books.html" class="text-link">
+                    Browse all books →
+                </a>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="books.html?category=Education%20%26%20Academics"
+                    class="category-card">
+                    <span class="category-number">01 / LEARN</span>
+                    <span class="category-icon">✳</span>
+                    <h3>Education &amp; Academics</h3>
+                    <p>Ideas, knowledge and resources to keep growing.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=Romance"
+                    class="category-card">
+                    <span class="category-number">02 / FEEL</span>
+                    <span class="category-icon">♡</span>
+                    <h3>Romance</h3>
+                    <p>Love stories, unforgettable moments and emotions.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=Dark%20Romance"
+                    class="category-card">
+                    <span class="category-number">03 / OBSESS</span>
+                    <span class="category-icon">✦</span>
+                    <h3>Dark Romance</h3>
+                    <p>Complicated hearts and stories beyond the ordinary.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=Crime%20%26%20Mystery"
+                    class="category-card">
+                    <span class="category-number">04 / INVESTIGATE</span>
+                    <span class="category-icon">⌕</span>
+                    <h3>Crime &amp; Mystery</h3>
+                    <p>Secrets, clues and mysteries waiting to be solved.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=Thriller"
+                    class="category-card">
+                    <span class="category-number">05 / SUSPENSE</span>
+                    <span class="category-icon">◈</span>
+                    <h3>Thriller &amp; Suspense</h3>
+                    <p>One more chapter. Just one more.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=Fiction"
+                    class="category-card">
+                    <span class="category-number">06 / IMAGINE</span>
+                    <span class="category-icon">❋</span>
+                    <h3>Fiction &amp; Fantasy</h3>
+                    <p>Other worlds, impossible adventures and magic.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=Motivational"
+                    class="category-card">
+                    <span class="category-number">07 / GROW</span>
+                    <span class="category-icon">✧</span>
+                    <h3>Motivational &amp; Self-help</h3>
+                    <p>Fresh perspectives and inspiration for everyday life.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=History%20%26%20Mythology"
+                    class="category-card">
+                    <span class="category-number">08 / DISCOVER</span>
+                    <span class="category-icon">⌘</span>
+                    <h3>History &amp; Mythology</h3>
+                    <p>Ancient worlds, legends and stories of the past.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="books.html?category=Psychology%20%26%20Philosophy"
+                    class="category-card">
+                    <span class="category-number">09 / REFLECT</span>
+                    <span class="category-icon">◉</span>
+                    <h3>Psychology &amp; Philosophy</h3>
+                    <p>Understand the world and the minds within it.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="manga.html" class="category-card">
+                    <span class="category-number">10 / EXPERIENCE</span>
+                    <span class="category-icon">▧</span>
+                    <h3>Manga &amp; Comics</h3>
+                    <p>Illustrated adventures from every corner of the world.</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED BOOKS -->
+        <section class="featured-section" id="featured">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">A FEW GOOD PLACES TO START</p>
+
+                    <h2>
+                        Pick your next
+                        <span>read.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        A selection from our growing collection.
+                        Your next favourite might be right here.
+                    </p>
+                </div>
+
+                <a href="books.html" class="text-link">
+                    View the collection →
+                </a>
+
+            </div>
+
+
+            <div class="featured-grid" id="featuredBooks">
+
+                <div class="loading-state">
+                    <p>Finding something good to read...</p>
+                </div>
+
+            </div>
+
+            <p
+                class="section-footnote"
+                id="featuredMessage"
+                aria-live="polite">
+                Every book opens another possibility.
+            </p>
+
+        </section>
+
+
+        <!-- MANGA & COMICS FEATURE -->
+        <section class="quote-section">
+
+            <p class="eyebrow">NOT JUST WORDS ON A PAGE</p>
+
+            <blockquote>
+                Some stories are meant to be read.
+                Others are meant to be seen.
+            </blockquote>
+
+            <cite>EXPLORE OUR ILLUSTRATED WORLDS</cite>
+
+            <br><br>
+
+            <a href="manga.html" class="primary-btn">
+                Discover Manga &amp; Comics ↗
+            </a>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <p class="eyebrow">A LITTLE ABOUT INKWELL</p>
+
+                <h2>
+                    Made for the
+                    <span>curious.</span>
+                </h2>
+
+                <p>
+                    INKWELL is a digital library built around one simple idea:
+                    there's always something worth discovering.
+                </p>
+
+                <p>
+                    From academic resources and thought-provoking books
+                    to romance, mysteries, manga and comics, we bring
+                    different reading worlds together in one place.
+                </p>
+
+                <p>
+                    Whether you're here to learn something new, find
+                    an escape, or simply spend a little time with a good
+                    story, there's a place for you here.
+                </p>
+
+                <a href="books.html" class="primary-btn">
+                    Find Your Next Read ↗
+                </a>
+
+            </div>
+
+            <div class="about-image" aria-label="A quiet library space"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="/" class="brand footer-brand">
+
+            <span class="brand-icon">i.</span>
+
+            <span class="brand-text">
+                <strong>INKWELL</strong>
+                <small>DIGITAL LIBRARY</small>
+            </span>
+
+        </a>
+
+        <p>
+            For every curious mind and every story worth discovering.
+        </p>
+
+        <p class="copyright">
+            © 2026 INKWELL. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

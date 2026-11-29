@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | INKWELL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F7F5F0;
+            font-family: Arial, sans-serif;
+            color: #29251F;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 45px;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(41,37,31,0.08);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand h1 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            letter-spacing: 5px;
+            font-weight: normal;
+        }
+
+        .brand p {
+            margin-top: 10px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #89927A;
+            text-transform: uppercase;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 7px 14px;
+            background: #E9E3D8;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #8B857B;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #DDD7CD;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            background: #FDFCF9;
+        }
+
+        input:focus {
+            border-color: #89927A;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #29251F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #89927A;
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #formMessage {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 18px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #8B857B;
+        }
+
+        .back-link a {
+            color: #29251F;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="brand">
+            <h1>INKWELL</h1>
+            <p>Every page holds a universe.</p>
+            <span class="badge">ADMINISTRATOR ACCESS</span>
+        </div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="description">
+            Sign in to access your library administration panel.
+        </p>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your admin email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                ADMIN LOGIN
+            </button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+        <div class="back-link">
+            Reader?
+            <a href="login.html">Reader Login</a>
+        </div>
+
+    </div>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

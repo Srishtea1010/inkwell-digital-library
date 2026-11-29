@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Library | INKWELL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ivory: #F7F5F0;
+            --espresso: #29251F;
+            --sage: #89927A;
+            --beige: #E9E3D8;
+            --taupe: #A69A88;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--ivory);
+            color: var(--espresso);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        nav {
+            height: 76px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-decoration: none;
+            color: var(--espresso);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--espresso);
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage);
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid var(--beige);
+            padding: 10px 17px;
+            font-family: inherit;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: var(--espresso);
+            color: white;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 65px 30px;
+        }
+
+        .welcome {
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #777168;
+            font-size: 13px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 65px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--beige);
+            padding: 27px;
+        }
+
+        .stat-card span {
+            color: #898176;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-top: 9px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 500;
+        }
+
+        .section-heading a {
+            color: var(--sage);
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .empty-card {
+            background: var(--white);
+            border: 1px solid var(--beige);
+            padding: 55px 25px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: var(--sage);
+            margin-bottom: 12px;
+        }
+
+        .empty-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin-bottom: 9px;
+        }
+
+        .empty-card p {
+            color: #898176;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            background: var(--espresso);
+            color: var(--white);
+            padding: 13px 24px;
+            font-size: 11px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .browse-btn:hover {
+            background: var(--sage);
+        }
+
+        .secondary-section {
+            margin-top: 65px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid var(--beige);
+            color: #918a80;
+            font-size: 11px;
+        }
+
+        @media(max-width: 750px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            main {
+                padding: 45px 20px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .library-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 480px) {
+            nav {
+                height: auto;
+                padding: 17px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">INKWELL</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="manga.html">Manga & Comics</a>
+            <button class="logout-btn" id="logoutBtn">LOG OUT</button>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <p class="eyebrow">Your personal reading space</p>
+
+            <h1>Welcome back, <span id="username">Reader</span>.</h1>
+
+            <p>Your next favourite story is waiting to be discovered.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Books Owned</span>
+                <h2 id="bookCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Manga Owned</span>
+                <h2 id="mangaCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Reading Now</span>
+                <h2 id="readingCount">0</h2>
+            </div>
+
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>My Collection</h2>
+                <a href="books.html">Explore books →</a>
+            </div>
+
+            <div class="library-grid" id="libraryGrid">
+                <div class="empty-card">
+                    <div class="empty-icon">✦</div>
+                    <h3>Your library awaits.</h3>
+                    <p>
+                        The stories you collect will find their home here.
+                    </p>
+                    <a href="books.html" class="browse-btn">EXPLORE BOOKS</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="secondary-section">
+            <div class="section-heading">
+                <h2>Your Reading Journey</h2>
+            </div>
+
+            <div class="empty-card">
+                <div class="empty-icon">⌁</div>
+                <h3>A chapter yet to begin.</h3>
+                <p>
+                    Your reading progress will appear here once you start reading.
+                </p>
+            </div>
+        </section>
+
+        <section class="secondary-section">
+            <div class="section-heading">
+                <h2>Your Wishlist</h2>
+                <a href="books.html">Discover more →</a>
+            </div>
+
+            <div class="empty-card">
+                <div class="empty-icon">♡</div>
+                <h3>Save stories for later.</h3>
+                <p>
+                    Books and manga you favourite will appear here.
+                </p>
+                <a href="books.html" class="browse-btn">FIND YOUR NEXT READ</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 INKWELL. Every page holds a universe.
+    </footer>
+
+</body>
+</html>

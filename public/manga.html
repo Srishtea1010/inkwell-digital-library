@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore manga, manhwa, manhua and comics at INKWELL.">
+    <title>Manga & Comics | INKWELL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+    --comic-black: #171717;
+    --comic-white: #fffdf7;
+    --comic-yellow: #ffe34d;
+    --comic-red: #f04b42;
+    --comic-blue: #4c9ee8;
+    --comic-purple: #a88ae8;
+    --comic-muted: #77736d;
+    --comic-border: 3px solid var(--comic-black);
+    --comic-shadow: 5px 5px 0 var(--comic-black);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--comic-white);
+    color: var(--comic-black);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+/* NAVIGATION */
+
+.comic-nav {
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #fffdf7;
+    border-bottom: var(--comic-border);
+    position: relative;
+    z-index: 5;
+}
+
+.comic-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--comic-black);
+}
+
+.brand-mark {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand-subtitle {
+    display: block;
+    margin-top: 3px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.comic-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.comic-nav-links a {
+    color: var(--comic-black);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.comic-nav-links a:hover,
+.comic-nav-links a.active {
+    color: #e23f36;
+}
+
+.comic-nav-links .nav-cta {
+    padding: 11px 17px;
+    background: var(--comic-yellow);
+    border: 2px solid var(--comic-black);
+    box-shadow: 3px 3px 0 var(--comic-black);
+}
+
+.comic-menu {
+    display: none;
+    border: 2px solid var(--comic-black);
+    background: var(--comic-yellow);
+    padding: 8px 12px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.comic-page {
+    width: min(1240px, 90%);
+    margin: auto;
+    padding: 42px 0 80px;
+}
+
+.comic-hero {
+    position: relative;
+    min-height: 405px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    background: var(--comic-yellow);
+    border: 4px solid var(--comic-black);
+    box-shadow: 8px 8px 0 var(--comic-black);
+}
+
+.comic-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .19;
+    background-image: radial-gradient(#171717 1.3px, transparent 1.3px);
+    background-size: 12px 12px;
+    pointer-events: none;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 55px 25px 55px 65px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 13px;
+    background: white;
+    border: 2px solid var(--comic-black);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transform: rotate(-2deg);
+}
+
+.hero-copy h1 {
+    max-width: 650px;
+    margin: 20px 0 12px;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(65px, 9vw, 115px);
+    font-weight: 400;
+    line-height: .91;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 white;
+}
+
+.hero-copy h1 span {
+    color: var(--comic-red);
+    -webkit-text-stroke: 1.5px var(--comic-black);
+    text-shadow: 3px 3px 0 var(--comic-black);
+}
+
+.hero-copy p {
+    max-width: 480px;
+    margin-top: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.9;
+}
+
+.hero-art {
+    position: relative;
+    min-height: 350px;
+    display: grid;
+    place-items: center;
+}
+
+.burst {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: var(--comic-red);
+    border: 4px solid var(--comic-black);
+    clip-path: polygon(
+        50% 0%, 61% 22%, 83% 8%, 79% 34%,
+        100% 44%, 78% 56%, 94% 82%, 67% 78%,
+        56% 100%, 43% 78%, 17% 93%, 24% 66%,
+        0% 54%, 22% 42%, 8% 16%, 36% 23%
+    );
+    transform: rotate(-8deg);
+}
+
+.burst-text {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-family: 'Bangers', cursive;
+    font-size: 65px;
+    line-height: .9;
+    text-align: center;
+    transform: rotate(-8deg);
+    text-shadow: 3px 3px 0 var(--comic-black);
+}
+
+.speech-bubble {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    padding: 13px 17px;
+    background: white;
+    border: 3px solid var(--comic-black);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 900;
+    transform: rotate(8deg);
+    z-index: 2;
+}
+
+/* SEARCH */
+
+.comic-search-section {
+    margin: 55px 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.comic-search-section h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.comic-search {
+    display: flex;
+    width: min(420px, 100%);
+    background: white;
+    border: 2px solid var(--comic-black);
+    box-shadow: 3px 3px 0 var(--comic-black);
+}
+
+.comic-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+}
+
+.comic-search button {
+    padding: 0 17px;
+    background: var(--comic-blue);
+    border: none;
+    border-left: 2px solid var(--comic-black);
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* CATEGORY STRIP */
+
+.category-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.category-tile {
+    min-height: 100px;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    background: white;
+    border: 2px solid var(--comic-black);
+    box-shadow: 3px 3px 0 var(--comic-black);
+    color: var(--comic-black);
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.category-tile span {
+    font-size: 24px;
+}
+
+.category-tile:hover,
+.category-tile.selected {
+    transform: translateY(-5px) rotate(-2deg);
+    background: var(--comic-yellow);
+}
+
+/* COLLECTION */
+
+.collection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 23px;
+}
+
+.collection-heading small {
+    color: var(--comic-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.collection-heading h2 {
+    margin: 7px 0 0;
+    font-family: 'Bangers', cursive;
+    font-size: 43px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.collection-count {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* FILTERS */
+
+.genre-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 30px;
+}
+
+.genre-filter {
+    padding: 9px 14px;
+    background: white;
+    border: 2px solid var(--comic-black);
+    box-shadow: 2px 2px 0 var(--comic-black);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.genre-filter:hover,
+.genre-filter.active {
+    background: var(--comic-yellow);
+    transform: translateY(-2px);
+}
+
+/* CARDS */
+
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 27px 20px;
+}
+
+.manga-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 3px solid var(--comic-black);
+    box-shadow: 5px 5px 0 var(--comic-black);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.manga-card:nth-child(4n+1) .manga-cover {
+    background: var(--comic-blue);
+}
+
+.manga-card:nth-child(4n+2) .manga-cover {
+    background: var(--comic-yellow);
+}
+
+.manga-card:nth-child(4n+3) .manga-cover {
+    background: var(--comic-red);
+}
+
+.manga-card:nth-child(4n) .manga-cover {
+    background: var(--comic-purple);
+}
+
+.manga-card:hover {
+    transform: translate(-3px, -5px) rotate(-1deg);
+    box-shadow: 9px 9px 0 var(--comic-black);
+}
+
+.manga-card[hidden] {
+    display: none;
+}
+
+.manga-cover {
+    position: relative;
+    height: 245px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-bottom: 3px solid var(--comic-black);
+}
+
+.manga-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 7px 7px;
+}
+
+.cover-fallback {
+    position: relative;
+    z-index: 1;
+    width: 83%;
+    min-height: 190px;
+    padding: 22px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(255,255,255,.87);
+    border: 3px solid var(--comic-black);
+    box-shadow: 5px 5px 0 var(--comic-black);
+    transform: rotate(-2deg);
+}
+
+.cover-symbol {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.cover-fallback h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.cover-fallback span:last-child {
+    margin-top: 10px;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.manga-info {
+    padding: 16px;
+}
+
+.manga-tag {
+    display: inline-block;
+    padding: 5px 8px;
+    background: var(--comic-yellow);
+    border: 1.5px solid var(--comic-black);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.manga-info h3 {
+    margin: 12px 0 4px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.manga-author {
+    color: var(--comic-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.manga-description {
+    min-height: 55px;
+    margin: 12px 0;
+    color: #555;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.manga-formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.format-badge {
+    padding: 5px 8px;
+    background: #f3f1eb;
+    border: 1px solid #c9c5bc;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.manga-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 2px dashed #ccc7bc;
+}
+
+.manga-price {
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.details-button {
+    padding: 9px 12px;
+    background: var(--comic-red);
+    border: 2px solid var(--comic-black);
+    box-shadow: 2px 2px 0 var(--comic-black);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.details-button:hover {
+    background: var(--comic-yellow);
+    color: var(--comic-black);
+    transform: translateY(-2px);
+}
+
+.no-results {
+    display: none;
+    grid-column: 1 / -1;
+    padding: 45px 15px;
+    border: 3px dashed var(--comic-black);
+    text-align: center;
+}
+
+.no-results h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 35px;
+    font-weight: 400;
+}
+
+.catalog-message {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    border: 3px dashed var(--comic-black);
+    text-align: center;
+    font-weight: 700;
+}
+
+.manga-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.manga-cover.has-image::before {
+    display: none;
+}
+
+/* NOTE + FOOTER */
+
+.comic-note {
+    position: relative;
+    margin-top: 65px;
+    padding: 25px;
+    background: #e8f2ff;
+    border: 3px solid var(--comic-black);
+    box-shadow: 5px 5px 0 var(--comic-black);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.comic-note strong {
+    font-size: 13px;
+}
+
+.comic-footer {
+    padding: 30px 15px;
+    background: var(--comic-black);
+    color: white;
+    text-align: center;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.comic-footer strong {
+    color: var(--comic-yellow);
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .manga-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .category-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .comic-nav {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    .comic-menu {
+        display: block;
+    }
+
+    .comic-nav-links {
+        display: none;
+        width: 100%;
+        padding: 15px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .comic-nav-links.open {
+        display: flex;
+    }
+
+    .comic-page {
+        width: 90%;
+        padding-top: 25px;
+    }
+
+    .comic-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+        padding: 45px 25px 10px;
+    }
+
+    .hero-art {
+        min-height: 260px;
+    }
+
+    .burst {
+        width: 220px;
+        height: 220px;
+    }
+
+    .burst-text {
+        font-size: 52px;
+    }
+
+    .manga-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 13px;
+    }
+
+    .manga-cover {
+        height: 210px;
+    }
+
+    .cover-fallback {
+        min-height: 165px;
+    }
+
+    .cover-fallback h3 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 430px) {
+    .manga-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .manga-cover {
+        height: 290px;
+    }
+
+    .cover-fallback {
+        min-height: 220px;
+    }
+
+    .category-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .comic-search-section {
+        align-items: stretch;
+    }
+
+    .comic-search {
+        width: 100%;
+    }
+}
+/* FIX: Show fallback only when the cover image is missing */
+
+.manga-cover.has-image .cover-fallback {
+    display: none;
+}
+
+.manga-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="comic-nav">
+
+    <a href="/" class="comic-brand">
+        <span class="brand-mark">i.</span>
+        <span>
+            <span class="brand-name">INKWELL</span>
+            <span class="brand-subtitle">DIGITAL LIBRARY</span>
+        </span>
+    </a>
+
+    <button class="comic-menu" id="comicMenu" type="button"
+            aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav class="comic-nav-links" id="comicNavLinks">
+        <a href="/">Home</a>
+        <a href="books.html">Books</a>
+        <a href="manga.html" class="active">Manga & Comics</a>
+        <a href="/#about">About</a>
+        <a href="books.html" class="nav-cta">Explore Library ↗</a>
+    </nav>
+
+</header>
+
+
+<main class="comic-page">
+
+    <!-- HERO -->
+
+    <section class="comic-hero">
+
+        <div class="hero-copy">
+
+            <span class="hero-label">THE ILLUSTRATED UNIVERSE</span>
+
+            <h1>
+                STORIES<br>
+                WITH <span>IMPACT!</span>
+            </h1>
+
+            <p>
+                From Japanese manga to Western superheroes, enter worlds
+                where every panel has a story and every page brings
+                something extraordinary.
+            </p>
+
+        </div>
+
+        <div class="hero-art">
+
+            <div class="burst"></div>
+
+            <div class="burst-text">
+                POW!<br>
+                BAM!<br>
+                WOW!
+            </div>
+
+            <div class="speech-bubble">NEXT<br>CHAPTER?</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section class="comic-search-section">
+
+        <h2>FIND YOUR NEXT OBSESSION</h2>
+
+        <form class="comic-search" id="mangaSearchForm">
+
+            <input type="search" id="mangaSearch"
+                   placeholder="Search titles, creators or genres..."
+                   aria-label="Search the collection">
+
+            <button type="submit">GO!</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- CATEGORY TILES -->
+
+    <section class="category-strip">
+
+        <button class="category-tile" data-category="manga">
+            <span>日</span>
+            MANGA
+        </button>
+
+        <button class="category-tile" data-category="manhwa">
+            <span>웹</span>
+            MANHWA
+        </button>
+
+        <button class="category-tile" data-category="manhua">
+            <span>漫</span>
+            MANHUA
+        </button>
+
+        <button class="category-tile" data-category="western">
+            <span>🦸</span>
+            WESTERN COMICS
+        </button>
+
+        <button class="category-tile" data-category="webtoon">
+            <span>▤</span>
+            WEBTOONS
+        </button>
+
+        <button class="category-tile" data-category="graphic">
+            <span>▣</span>
+            GRAPHIC NOVELS
+        </button>
+
+    </section>
+
+
+    <!-- COLLECTION -->
+
+    <section>
+
+        <div class="collection-heading">
+
+            <div>
+                <small>THE INKWELL COLLECTION</small>
+                <h2>CHOOSE YOUR UNIVERSE</h2>
+            </div>
+
+            <span class="collection-count" id="resultCount">Loading titles...</span>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="genre-filters" id="mangaFilters">
+
+            <button class="genre-filter active" data-genre="all">
+                ALL TITLES
+            </button>
+
+            <button class="genre-filter" data-genre="manga">
+                MANGA
+            </button>
+
+            <button class="genre-filter" data-genre="manhwa">
+                MANHWA
+            </button>
+
+            <button class="genre-filter" data-genre="manhua">
+                MANHUA
+            </button>
+
+            <button class="genre-filter" data-genre="western">
+                WESTERN COMICS
+            </button>
+
+            <button class="genre-filter" data-genre="webtoon">
+                WEBTOONS
+            </button>
+
+            <button class="genre-filter" data-genre="graphic">
+                GRAPHIC NOVELS
+            </button>
+
+        </div>
+
+
+        <!-- DATABASE CONTENT LOADS HERE -->
+
+        <div class="manga-grid" id="mangaGrid">
+
+            <div class="no-results" id="noMangaResults" style="display:block;">
+                <h3>LOADING THE COLLECTION...</h3>
+                <p>Please wait while INKWELL retrieves the catalogue.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTE -->
+
+    <aside class="comic-note">
+
+        <strong>📢 A NOTE FROM INKWELL</strong><br>
+
+        Titles, prices and catalogue cards are demonstration data, not live
+        offers or proof of distribution rights. Actual manga and comic editions
+        must be supplied under appropriate licences or other valid distribution
+        rights. This demonstration does not provide full chapters or process
+        real purchases.
+
+    </aside>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="comic-footer">
+
+    <strong>INKWELL</strong><br>
+
+    Every page holds a universe.<br>
+
+    © 2026 INKWELL Digital Library
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const mangaGrid = document.getElementById("mangaGrid");
+    const mangaSearch = document.getElementById("mangaSearch");
+    const mangaSearchForm = document.getElementById("mangaSearchForm");
+
+    const mangaFilters = document.querySelectorAll(".genre-filter");
+    const categoryTiles = document.querySelectorAll(".category-tile");
+
+    const resultCount = document.getElementById("resultCount");
+
+    const comicMenu = document.getElementById("comicMenu");
+    const comicNavLinks = document.getElementById("comicNavLinks");
+
+
+    let allManga = [];
+    let activeGenre = "all";
+    let activeCategory = "all";
+
+
+    // NORMALIZE CATEGORY
+
+    function normalizeCategory(value) {
+
+        const v = String(value || "").toLowerCase().trim();
+
+        if (v.includes("manga") && !v.includes("manhwa") && !v.includes("manhua"))
+            return "manga";
+
+        if (v.includes("manhwa"))
+            return "manhwa";
+
+        if (v.includes("manhua"))
+            return "manhua";
+
+        if (v.includes("webtoon"))
+            return "webtoon";
+
+        if (v.includes("graphic"))
+            return "graphic";
+
+        if (v.includes("western") || v.includes("comic"))
+            return "western";
+
+        return "other";
+    }
+
+
+    // ESCAPE HTML TO PREVENT INVALID CONTENT
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            "\"": "&quot;",
+            "'": "&#39;"
+        }[character]));
+
+    }
+
+
+    // CREATE A CARD
+
+    function createCard(item, index) {
+
+        const title = item.title || "Untitled";
+        const author = item.author || "Unknown creator";
+
+        const category = normalizeCategory(item.genre);
+        const categoryLabel = item.genre || "Collection";
+
+        const description = item.description ||
+            "Discover this title in the INKWELL illustrated collection.";
+
+        const cover = item.cover_image;
+        const seriesId = item.id;
+
+        const card = document.createElement("article");
+
+        card.className = "manga-card";
+
+        card.dataset.title = title;
+        card.dataset.author = author;
+        card.dataset.genre = category;
+        card.dataset.category = category;
+        card.dataset.description = description;
+        card.dataset.id = seriesId;
+
+
+        card.innerHTML = `
+
+            <div class="manga-cover ${cover ? 'has-image' : ''}">
+
+    <div class="cover-fallback">
+
+        <span class="cover-symbol">
+            ${['✦','☽','⚔','◎','▣','♙'][index % 6]}
+        </span>
+
+        <h3>${escapeHTML(title)}</h3>
+
+        <span>INKWELL COLLECTION</span>
+
+    </div>
+
+    ${cover ? `
+
+        <img
+            src="${escapeHTML(cover)}"
+            alt="Cover of ${escapeHTML(title)}"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.classList.remove('has-image');">
+
+    ` : ''}
+
+</div>
+
+
+            <div class="manga-info">
+
+                <span class="manga-tag">
+                    ${escapeHTML(categoryLabel)}
+                </span>
+
+                <h3>${escapeHTML(title)}</h3>
+
+                <p class="manga-author">
+                    ${escapeHTML(author)}
+                </p>
+
+                <p class="manga-description">
+                    ${escapeHTML(description)}
+                </p>
+
+                <div class="manga-formats">
+                    <span class="format-badge">Volumes</span>
+                    <span class="format-badge">Sample catalogue</span>
+                </div>
+
+                <div class="manga-bottom">
+
+                    <span class="manga-price">Explore series</span>
+
+                    <button class="details-button" type="button">
+                        EXPLORE ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        // EXPLORE BUTTON
+
+        card.querySelector(".details-button").addEventListener("click", () => {
+
+            const params = new URLSearchParams({
+                id: seriesId,
+                title: title,
+                author: author,
+                genre: categoryLabel,
+                price: "0",
+                formats: "volumes,chapters"
+            });
+
+            window.location.href =
+                "manga-details.html?" + params.toString();
+
+        });
+
+
+        return card;
+
+    }
+
+
+    // RENDER / FILTER TITLES
+
+    function renderManga() {
+
+        const query = mangaSearch.value.trim().toLowerCase();
+
+        const filtered = allManga.filter(item => {
+
+            const category = normalizeCategory(item.genre);
+
+            const text = [
+                item.title,
+                item.author,
+                item.genre,
+                item.description
+            ].join(" ").toLowerCase();
+
+
+            return text.includes(query) &&
+                (activeGenre === "all" || category === activeGenre) &&
+                (activeCategory === "all" || category === activeCategory);
+
+        });
+
+
+        mangaGrid.innerHTML = "";
+
+
+        // NO RESULTS
+
+        if (!filtered.length) {
+
+            mangaGrid.innerHTML = `
+
+                <div class="no-results" style="display:block">
+
+                    <h3>NO MATCH FOUND!</h3>
+
+                    <p>Try another title or category.</p>
+
+                </div>
+
+            `;
+
+        } else {
+
+            filtered.forEach((item, index) => {
+
+                mangaGrid.appendChild(createCard(item, index));
+
+            });
+
+        }
+
+
+        // UPDATE COUNTER
+
+        resultCount.textContent =
+            `${filtered.length} ${filtered.length === 1 ? "title" : "titles"}`;
+
+    }
+
+
+    // FETCH MANGA FROM MYSQL API
+
+    async function loadManga() {
+
+        mangaGrid.innerHTML = `
+
+            <div class="catalog-message">
+                Loading the INKWELL collection...
+            </div>
+
+        `;
+
+
+        try {
+
+            const response = await fetch("/api/manga");
+
+            const data = await response.json();
+
+
+            if (!response.ok || !data.success || !Array.isArray(data.manga)) {
+
+                throw new Error(
+                    data.message || "Catalogue response was not valid."
+                );
+
+            }
+
+
+            allManga = data.manga;
+
+            renderManga();
+
+
+        } catch (error) {
+
+            console.error("MANGA LOAD ERROR:", error);
+
+            mangaGrid.innerHTML = `
+
+                <div class="catalog-message">
+
+                    <h3>COULDN'T LOAD THE COLLECTION</h3>
+
+                    <p>
+                        Refresh the page or check that the INKWELL server is running.
+                    </p>
+
+                </div>
+
+            `;
+
+            resultCount.textContent = "Catalogue unavailable";
+
+        }
+
+    }
+
+
+    // SEARCH
+
+    mangaSearchForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        renderManga();
+
+    });
+
+
+    mangaSearch.addEventListener("input", renderManga);
+
+
+    // FILTER BUTTONS
+
+    mangaFilters.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            mangaFilters.forEach(item => item.classList.remove("active"));
+
+            button.classList.add("active");
+
+            activeGenre = button.dataset.genre;
+            activeCategory = "all";
+
+            categoryTiles.forEach(tile => tile.classList.remove("selected"));
+
+            renderManga();
+
+        });
+
+    });
+
+
+    // CATEGORY TILES
+
+    categoryTiles.forEach(tile => {
+
+        tile.addEventListener("click", () => {
+
+            activeCategory = tile.dataset.category;
+            activeGenre = "all";
+
+            mangaFilters.forEach(item => item.classList.remove("active"));
+
+            document.querySelector('[data-genre="all"]').classList.add("active");
+
+            categoryTiles.forEach(item => item.classList.remove("selected"));
+
+            tile.classList.add("selected");
+
+            renderManga();
+
+            document.querySelector(".collection-heading").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+    });
+
+
+    // MOBILE MENU
+
+    comicMenu.addEventListener("click", () => {
+
+        const open = comicNavLinks.classList.toggle("open");
+
+        comicMenu.setAttribute("aria-expanded", String(open));
+
+    });
+
+
+    // INITIAL LOAD
+
+    loadManga();
+
+</script>
+
+</body>
+</html>

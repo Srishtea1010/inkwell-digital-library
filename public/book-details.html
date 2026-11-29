@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore books and discover your next favourite read at INKWELL.">
+
+    <title>Book Details | INKWELL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ivory: #F7F5F0;
+            --white: #FFFFFF;
+            --espresso: #29251F;
+            --sage: #89927A;
+            --beige: #E9E3D8;
+            --muted: #777168;
+            --border: #E4DED3;
+            --serif: "Cormorant Garamond", serif;
+            --sans: "DM Sans", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--ivory);
+            color: var(--espresso);
+            font-family: var(--sans);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            min-height: 88px;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            font-family: var(--serif);
+            font-size: 34px;
+        }
+
+        .brand-text strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 27px;
+            line-height: 1;
+        }
+
+        .brand-text small {
+            display: block;
+            margin-top: 6px;
+            font-size: 9px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 34px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage);
+        }
+
+        .nav-action {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            width: min(1150px, 88%);
+            margin: 35px auto 25px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--sage);
+        }
+
+        /* MAIN BOOK DETAILS */
+
+        .book-details {
+            width: min(1150px, 88%);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 85px;
+            align-items: center;
+            padding: 30px 0 100px;
+        }
+
+        /* COVER */
+
+        .cover-area {
+            display: flex;
+            justify-content: center;
+        }
+
+        .book-cover {
+            width: 100%;
+            max-width: 380px;
+            min-height: 510px;
+            padding: 24px;
+            background: var(--beige);
+            box-shadow: 18px 18px 0 rgba(41, 37, 31, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .cover-inner {
+            width: 100%;
+            min-height: 460px;
+            padding: 35px 22px;
+            background: var(--ivory);
+            border: 1px solid rgba(41, 37, 31, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .cover-symbol {
+            font-family: var(--serif);
+            font-size: 65px;
+            margin-bottom: 25px;
+            color: var(--sage);
+        }
+
+        .cover-title {
+            font-family: var(--serif);
+            font-size: 37px;
+            font-weight: 700;
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+        }
+
+        .cover-author {
+            margin-top: 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cover-caption {
+            margin-top: 65px;
+            font-size: 9px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 460px;
+            object-fit: contain;
+            background: var(--white);
+        }
+
+        /* INFORMATION */
+
+        .book-info {
+            padding: 15px 0;
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .book-title {
+            margin-top: 17px;
+            font-family: var(--serif);
+            font-size: clamp(42px, 5vw, 65px);
+            line-height: 1.05;
+            font-weight: 600;
+        }
+
+        .book-author {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+            margin: 30px 0;
+        }
+
+        .book-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+            max-width: 600px;
+        }
+
+        /* DETAILS GRID */
+
+        .metadata {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin: 32px 0;
+        }
+
+        .metadata-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .metadata-item strong {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* PRICE AND BUTTONS */
+
+        .purchase-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .price-label {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .book-price {
+            font-family: var(--serif);
+            font-size: 38px;
+            font-weight: 700;
+        }
+
+        .purchase-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            min-height: 47px;
+            padding: 0 25px;
+            border: 1px solid var(--espresso);
+            background: transparent;
+            color: var(--espresso);
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--espresso);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            background: var(--sage);
+            color: var(--white);
+            border-color: var(--sage);
+        }
+
+        /* NOTICE */
+
+        .purchase-note {
+            margin-top: 32px;
+            padding: 20px 22px;
+            background: var(--white);
+            border-left: 3px solid var(--sage);
+        }
+
+        .purchase-note strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .purchase-note p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* ERROR / LOADING */
+
+        .status-message {
+            width: min(700px, 88%);
+            margin: 100px auto;
+            text-align: center;
+            min-height: 200px;
+        }
+
+        .status-message h1 {
+            font-family: var(--serif);
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .status-message p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 12px 22px;
+            background: var(--espresso);
+            color: var(--white);
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 30px 7%;
+            background: var(--espresso);
+            color: var(--ivory);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .book-details {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .book-cover {
+                max-width: 330px;
+                min-height: 450px;
+            }
+
+            .cover-inner {
+                min-height: 400px;
+            }
+
+            .book-cover img {
+                height: 400px;
+            }
+
+            .book-info {
+                max-width: 650px;
+                margin: auto;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 17px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .navbar {
+                padding: 17px 6%;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                font-size: 10px;
+            }
+
+            .nav-action {
+                display: none;
+            }
+
+            .book-details {
+                width: 88%;
+                padding-bottom: 65px;
+            }
+
+            .book-cover {
+                max-width: 280px;
+                min-height: 390px;
+                padding: 17px;
+            }
+
+            .cover-inner {
+                min-height: 350px;
+            }
+
+            .book-cover img {
+                height: 350px;
+            }
+
+            .cover-title {
+                font-size: 29px;
+            }
+
+            .purchase-area {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .purchase-buttons {
+                width: 100%;
+            }
+
+            .purchase-buttons .btn {
+                flex: 1;
+                padding: 0 10px;
+            }
+
+            .footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">i.</span>
+            <span class="brand-text">
+                <strong>INKWELL</strong>
+                <small>DIGITAL LIBRARY</small>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#categories">Categories</a>
+            <a href="books.html">Books</a>
+            <a href="manga.html">Manga & Comics</a>
+            <a href="/#about">About</a>
+        </nav>
+
+        <a href="books.html" class="nav-action">Explore Library ↗</a>
+
+    </header>
+
+
+    <!-- BREADCRUMB -->
+
+    <div class="breadcrumb">
+        <a href="/">Home</a> &nbsp; / &nbsp;
+        <a href="books.html">Books</a> &nbsp; / &nbsp;
+        <span id="breadcrumbTitle">Book Details</span>
+    </div>
+
+
+    <!-- BOOK DETAILS -->
+
+    <main id="bookContainer">
+
+        <div class="status-message">
+            <h1>Opening the Book...</h1>
+            <p>Gathering its details from the INKWELL collection.</p>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <span>INKWELL · Every page holds a universe.</span>
+        <span>© 2026 INKWELL Digital Library</span>
+    </footer>
+
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const container = document.getElementById("bookContainer");
+
+            const params = new URLSearchParams(window.location.search);
+            const bookId = params.get("id");
+
+
+            function escapeHTML(value) {
+                return String(value ?? "").replace(/[&<>"']/g, character => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                })[character]);
+            }
+
+
+            function formatPrice(value) {
+                const amount = Number(value);
+
+                return Number.isFinite(amount)
+                    ? amount.toFixed(2)
+                    : "0.00";
+            }
+
+
+            function renderBook(book) {
+
+                const title = escapeHTML(book.title || "Untitled");
+                const author = escapeHTML(book.author || "Unknown Author");
+                const genre = escapeHTML(book.genre || "Literature");
+                const description = escapeHTML(
+                    book.description || "Discover a story waiting to be explored."
+                );
+
+                const year = book.published_year
+                    ? escapeHTML(book.published_year)
+                    : "Not specified";
+
+                const price = formatPrice(book.price);
+
+                const cover = book.cover_image
+                    ? `
+                        <img
+                            src="${escapeHTML(book.cover_image)}"
+                            alt="${title} cover"
+                            onerror="this.style.display='none'; document.getElementById('coverPlaceholder').style.display='flex';">
+                        
+                        <div class="cover-inner"
+                             id="coverPlaceholder"
+                             style="display:none">
+                            <span class="cover-symbol">i.</span>
+                            <h2 class="cover-title">${title}</h2>
+                            <p class="cover-author">${author}</p>
+                            <span class="cover-caption">INKWELL COLLECTION</span>
+                        </div>
+                    `
+                    : `
+                        <div class="cover-inner">
+                            <span class="cover-symbol">i.</span>
+                            <h2 class="cover-title">${title}</h2>
+                            <p class="cover-author">${author}</p>
+                            <span class="cover-caption">INKWELL COLLECTION</span>
+                        </div>
+                    `;
+
+
+                document.title = `${book.title || "Book Details"} | INKWELL`;
+
+                document.getElementById("breadcrumbTitle").textContent =
+                    book.title || "Book Details";
+
+
+                container.innerHTML = `
+
+                    <section class="book-details">
+
+                        <div class="cover-area">
+
+                            <div class="book-cover">
+                                ${cover}
+                            </div>
+
+                        </div>
+
+
+                        <div class="book-info">
+
+                            <p class="eyebrow">
+                                THE INKWELL COLLECTION
+                            </p>
+
+                            <h1 class="book-title">
+                                ${title}
+                            </h1>
+
+                            <p class="book-author">
+                                Written by ${author}
+                            </p>
+
+                            <div class="divider"></div>
+
+                            <p class="book-description">
+                                ${description}
+                            </p>
+
+
+                            <div class="metadata">
+
+                                <div class="metadata-item">
+                                    <span>Genre</span>
+                                    <strong>${genre}</strong>
+                                </div>
+
+                                <div class="metadata-item">
+                                    <span>Published</span>
+                                    <strong>${year}</strong>
+                                </div>
+
+                                <div class="metadata-item">
+                                    <span>Collection</span>
+                                    <strong>INKWELL Books</strong>
+                                </div>
+
+                                <div class="metadata-item">
+                                    <span>Availability</span>
+                                    <strong>
+                                        ${Number(book.is_available) === 1
+                                            ? "Available"
+                                            : "Currently unavailable"}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="divider"></div>
+
+
+                            <div class="purchase-area">
+
+                                <div>
+                                    <span class="price-label">Collection Price</span>
+                                    <span class="book-price">₹${price}</span>
+                                </div>
+
+                                <div class="purchase-buttons">
+
+                                    <button class="btn"
+                                            id="backButton"
+                                            type="button">
+                                        ← BACK
+                                    </button>
+
+                                    <button class="btn btn-primary"
+                                            id="purchaseButton"
+                                            type="button"
+                                            ${Number(book.is_available) === 1 ? "" : "disabled"}>
+                                        PURCHASE
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="purchase-note">
+
+                                <strong>A Note from INKWELL</strong>
+
+                                <p>
+                                    This is a demonstration purchase feature.
+                                    No real payment will be processed and no
+                                    copyrighted digital content is distributed.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                `;
+
+
+                document.getElementById("backButton")
+                    .addEventListener("click", () => {
+                        window.location.href = "books.html";
+                    });
+
+
+                const purchaseButton =
+                    document.getElementById("purchaseButton");
+
+                if (purchaseButton && Number(book.is_available) === 1) {
+                    purchaseButton.addEventListener("click", () => {
+                        alert(
+                            "Thank you for exploring INKWELL!\n\n" +
+                            "The purchase system is currently a demonstration."
+                        );
+                    });
+                }
+
+            }
+
+
+            async function loadBook() {
+
+                if (!bookId || !/^\d+$/.test(bookId)) {
+
+                    container.innerHTML = `
+                        <div class="status-message">
+                            <h1>No Book Selected</h1>
+                            <p>Please return to the collection and select a book.</p>
+                            <a href="books.html" class="back-link">
+                                Explore Books
+                            </a>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+
+                try {
+
+                    const response = await fetch(
+                        `/api/books/${encodeURIComponent(bookId)}`
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Book could not be retrieved.");
+                    }
+
+                    const data = await response.json();
+
+                    if (!data.success || !data.book) {
+                        throw new Error(
+                            data.message || "This book could not be found."
+                        );
+                    }
+
+                    renderBook(data.book);
+
+                } catch (error) {
+
+                    console.error("Book details error:", error);
+
+                    container.innerHTML = `
+                        <div class="status-message">
+                            <h1>Page Not Found</h1>
+                            <p>
+                                We couldn't retrieve this book.
+                                Please return to the collection and try again.
+                            </p>
+                            <a href="books.html" class="back-link">
+                                Back to Books
+                            </a>
+                        </div>
+                    `;
+
+                }
+
+            }
+
+
+            loadBook();
+
+        });
+
+    </script>
+
+</body>
+</html>

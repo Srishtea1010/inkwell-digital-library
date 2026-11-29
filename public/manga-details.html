@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manga Details | INKWELL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+<style>
+:root {
+    --black: #171717;
+    --white: #fffdf7;
+    --yellow: #ffe34d;
+    --red: #f04b42;
+    --blue: #4c9ee8;
+    --purple: #a88ae8;
+    --muted: #77736d;
+    --border: 3px solid var(--black);
+    --shadow: 5px 5px 0 var(--black);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, a {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.comic-nav {
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--white);
+    border-bottom: var(--border);
+    position: relative;
+    z-index: 5;
+}
+
+.comic-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    font-family: Georgia, serif;
+    font-size: 38px;
+}
+
+.brand-name {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand-subtitle {
+    display: block;
+    margin-top: 3px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--red);
+}
+
+.nav-cta {
+    padding: 11px 16px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    box-shadow: 3px 3px 0 var(--black);
+}
+
+.menu-button {
+    display: none;
+    padding: 8px 12px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    font-size: 18px;
+}
+
+/* PAGE */
+
+.details-page {
+    width: min(1160px, 90%);
+    margin: auto;
+    padding: 35px 0 85px;
+}
+
+.breadcrumb {
+    margin-bottom: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.breadcrumb a:hover {
+    color: var(--red);
+}
+
+/* OVERVIEW */
+
+.overview {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 55px;
+    align-items: center;
+}
+
+.cover-panel {
+    min-height: 445px;
+    padding: 25px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--blue);
+    border: 4px solid var(--black);
+    box-shadow: 8px 8px 0 var(--black);
+}
+
+.cover-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+        var(--black) 1.5px,
+        transparent 1.5px
+    );
+    background-size: 10px 10px;
+    opacity: .18;
+}
+
+.cover-inner {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    min-height: 340px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--white);
+    border: 4px solid var(--black);
+    box-shadow: 7px 7px 0 var(--black);
+    transform: rotate(-3deg);
+}
+
+.cover-symbol {
+    font-size: 58px;
+    margin-bottom: 20px;
+}
+
+.cover-inner h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 43px;
+    font-weight: 400;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.cover-inner p {
+    margin-top: 20px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.cover-sticker {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    z-index: 2;
+    padding: 10px 13px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    font-size: 9px;
+    font-weight: 900;
+    transform: rotate(8deg);
+}
+
+.overview-content {
+    min-width: 0;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.overview-content h2 {
+    margin: 15px 0 7px;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.creator {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+.tag {
+    padding: 8px 12px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.description {
+    max-width: 620px;
+    margin: 20px 0 25px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.speech-panel {
+    position: relative;
+    max-width: 540px;
+    padding: 20px;
+    background: #e8f2ff;
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0 var(--black);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* COLLECTION */
+
+.collection-section {
+    margin-top: 85px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    margin: 9px 0;
+    font-family: 'Bangers', cursive;
+    font-size: 46px;
+    font-weight: 400;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.collection-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    border-bottom: 3px solid var(--black);
+}
+
+.tab-button {
+    padding: 13px 22px;
+    background: white;
+    border: 2px solid var(--black);
+    border-bottom: none;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.tab-button.active {
+    background: var(--yellow);
+    transform: translateY(-3px);
+}
+
+.tab-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* CARDS */
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.edition-card {
+    min-width: 0;
+    padding: 20px;
+    background: white;
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0 var(--black);
+    transition: .2s;
+}
+
+.edition-card:nth-child(3n+1) {
+    background: #fff2ae;
+}
+
+.edition-card:nth-child(3n+2) {
+    background: #e4efff;
+}
+
+.edition-card:nth-child(3n) {
+    background: #ffe3df;
+}
+
+.edition-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 7px 7px 0 var(--black);
+}
+
+.edition-number {
+    font-family: 'Bangers', cursive;
+    font-size: 44px;
+    line-height: 1;
+}
+
+.edition-card h3 {
+    margin: 12px 0 5px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.edition-card p {
+    color: #555;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.edition-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: 2px dashed var(--black);
+}
+
+.edition-price {
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.edition-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    padding: 9px 11px;
+    background: white;
+    border: 2px solid var(--black);
+    font-size: 9px;
+    font-weight: 900;
+    transition: .2s;
+}
+
+.action-button:hover {
+    background: var(--yellow);
+}
+
+.action-button.primary {
+    background: var(--red);
+    color: white;
+}
+
+.action-button.primary:hover {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 35px;
+    border: 3px dashed var(--black);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* BACK + FOOTER */
+
+.back-link {
+    display: inline-block;
+    margin-top: 40px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.back-link:hover {
+    color: var(--red);
+}
+
+.comic-footer {
+    padding: 30px 15px;
+    background: var(--black);
+    color: white;
+    text-align: center;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.comic-footer strong {
+    color: var(--yellow);
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 850px) {
+    .overview {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .cover-panel {
+        min-height: 380px;
+    }
+
+    .cover-inner {
+        min-height: 290px;
+    }
+
+    .items-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .comic-nav {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        padding: 15px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .cover-panel {
+        width: min(360px, 100%);
+        margin: auto;
+    }
+
+    .overview-content {
+        padding-top: 20px;
+    }
+
+    .collection-section {
+        margin-top: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edition-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .details-page {
+        width: 90%;
+    }
+}
+/* =========================================
+   REAL MANGA COVER DISPLAY
+========================================= */
+
+.cover-panel.has-cover {
+    padding: 0;
+    background: var(--white);
+}
+
+.cover-panel.has-cover::before {
+    display: none;
+}
+
+.cover-panel.has-cover .cover-inner {
+    display: none;
+}
+
+.cover-panel.has-cover .cover-sticker {
+    display: none;
+}
+
+.cover-panel .real-cover-image {
+    display: none;
+}
+
+.cover-panel.has-cover .real-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 445px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+}
+</style>
+</head>
+
+<body>
+
+<header class="comic-nav">
+
+    <a href="/" class="comic-brand">
+        <span class="brand-mark">i.</span>
+        <span>
+            <span class="brand-name">INKWELL</span>
+            <span class="brand-subtitle">DIGITAL LIBRARY</span>
+        </span>
+    </a>
+
+    <button class="menu-button" id="menuButton"
+            type="button" aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="books.html">Books</a>
+        <a href="manga.html" class="active">Manga & Comics</a>
+        <a href="/#about">About</a>
+        <a href="books.html" class="nav-cta">Explore Library ↗</a>
+    </nav>
+
+</header>
+
+
+<main class="details-page">
+
+    <div class="breadcrumb">
+        <a href="/">Home</a> /
+        <a href="manga.html">Manga & Comics</a> /
+        <span id="breadcrumbTitle">Details</span>
+    </div>
+
+
+    <!-- SERIES OVERVIEW -->
+
+    <section class="overview">
+
+        <div class="cover-panel" id="coverPanel">
+
+            <span class="cover-sticker">INKWELL PICK!</span>
+
+            <div class="cover-inner">
+                <span class="cover-symbol" id="coverSymbol">✦</span>
+                <h1 id="coverTitle">LOADING...</h1>
+                <p>THE ILLUSTRATED COLLECTION</p>
+            </div>
+
+        </div>
+
+
+        <div class="overview-content">
+
+            <span class="eyebrow">THE ILLUSTRATED UNIVERSE</span>
+
+            <h2 id="seriesTitle">Loading series...</h2>
+
+            <p class="creator">
+                Created by <span id="seriesAuthor">Loading...</span>
+            </p>
+
+            <div class="detail-tags">
+                <span class="tag" id="seriesGenre">Collection</span>
+                <span class="tag">Digital Edition</span>
+                <span class="tag">INKWELL</span>
+            </div>
+
+            <p class="description" id="seriesDescription">
+                Loading series information...
+            </p>
+
+            <div class="speech-panel">
+                <strong>HEY, READER!</strong><br>
+                Browse the available volumes and chapters of this series.
+                Preview and purchase options are demonstration features.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VOLUMES AND CHAPTERS -->
+
+    <section class="collection-section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">PICK YOUR NEXT READ</span>
+
+            <h2>THE COLLECTION!</h2>
+
+            <p id="collectionDescription">
+                Browse the volumes and chapters available in this series.
+            </p>
+
+        </div>
+
+
+        <div class="collection-tabs">
+
+            <button class="tab-button active" id="volumesTab" type="button">
+                VOLUMES
+            </button>
+
+            <button class="tab-button" id="chaptersTab" type="button">
+                CHAPTERS
+            </button>
+
+        </div>
+
+
+        <div class="items-grid" id="itemsGrid">
+
+            <div class="empty-message">
+                Loading volumes and chapters...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <a href="manga.html" class="back-link">
+        ← BACK TO MANGA & COMICS
+    </a>
+
+</main>
+
+
+<footer class="comic-footer">
+    <strong>INKWELL</strong><br>
+    Every page holds a universe.<br>
+    © 2026 INKWELL Digital Library
+</footer>
+
+
+<script>
+
+// =============================================
+// INKWELL MANGA DETAILS - DATABASE CONNECTED
+// =============================================
+
+const params = new URLSearchParams(window.location.search);
+const mangaId = params.get("id");
+
+const itemsGrid = document.getElementById("itemsGrid");
+const volumesTab = document.getElementById("volumesTab");
+const chaptersTab = document.getElementById("chaptersTab");
+
+let mangaData = null;
+let volumesData = [];
+let chaptersData = [];
+let activeTab = "volumes";
+
+
+// =============================================
+// HTML ESCAPE
+// =============================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[character]));
+}
+
+
+// =============================================
+// COVER COLOR
+// =============================================
+
+function getCoverColor(title) {
+
+    const colors = [
+        "#4c9ee8",
+        "#ffe34d",
+        "#f04b42",
+        "#a88ae8",
+        "#8dc6a1",
+        "#f3a6b6"
+    ];
+
+    let hash = 0;
+
+    for (let i = 0; i < title.length; i++) {
+        hash += title.charCodeAt(i);
+    }
+
+    return colors[hash % colors.length];
+}
+
+
+// =============================================
+// COVER SYMBOL
+// =============================================
+
+function getCoverSymbol(title) {
+
+    const symbols = ["✦", "☽", "⚔", "◎", "▣", "♙", "✧", "☠"];
+
+    let hash = 0;
+
+    for (let i = 0; i < title.length; i++) {
+        hash += title.charCodeAt(i);
+    }
+
+    return symbols[hash % symbols.length];
+}
+
+
+// =============================================
+// LOAD SERIES DETAILS FROM DATABASE
+// =============================================
+
+async function loadMangaDetails() {
+
+    if (!mangaId) {
+
+        showError("Series ID is missing from the URL.");
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`/api/manga/${encodeURIComponent(mangaId)}`);
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Could not load series.");
+        }
+
+        mangaData = data.manga;
+        volumesData = data.volumes || [];
+
+        displayMangaDetails();
+
+        await loadChapters();
+
+        renderItems();
+
+    } catch (error) {
+
+        console.error("MANGA DETAILS ERROR:", error);
+
+        showError(error.message || "Could not load manga details.");
+
+    }
+}
+
+
+// =============================================
+// DISPLAY SERIES DETAILS
+// =============================================
+
+function displayMangaDetails() {
+
+    const title = mangaData.title || "Untitled";
+    const author = mangaData.author || "Unknown creator";
+    const genre = mangaData.genre || "Collection";
+    const description = mangaData.description || "No description is available for this series yet.";
+    const cover = mangaData.cover_image;
+
+    document.title = `${title} | INKWELL`;
+
+    document.getElementById("breadcrumbTitle").textContent = title;
+    document.getElementById("seriesTitle").textContent = title;
+    document.getElementById("coverTitle").textContent = title.toUpperCase();
+    document.getElementById("seriesAuthor").textContent = author;
+    document.getElementById("seriesGenre").textContent = genre;
+    document.getElementById("seriesDescription").textContent = description;
+
+    const coverPanel = document.getElementById("coverPanel");
+
+    // Reset the cover panel
+
+    coverPanel.style.backgroundImage = "none";
+    coverPanel.style.backgroundColor = getCoverColor(title);
+
+    // Remove any previously inserted real cover
+
+    const oldImage = coverPanel.querySelector(".real-cover-image");
+
+    if (oldImage) {
+        oldImage.remove();
+    }
+
+    coverPanel.classList.remove("has-cover");
+
+    document.getElementById("coverSymbol").textContent = getCoverSymbol(title);
+
+    // =============================================
+    // SHOW REAL COVER IMAGE
+    // =============================================
+
+    if (cover) {
+
+        const coverImage = document.createElement("img");
+
+        coverImage.className = "real-cover-image";
+        coverImage.src = cover;
+        coverImage.alt = `Cover of ${title}`;
+
+        coverImage.onerror = function () {
+
+            coverImage.remove();
+            coverPanel.classList.remove("has-cover");
+
+        };
+
+        coverPanel.appendChild(coverImage);
+
+        coverPanel.classList.add("has-cover");
+
+    }
+
+}
+
+// =============================================
+// LOAD CHAPTERS FROM DATABASE
+// =============================================
+
+// =============================================
+// LOAD CHAPTERS FROM DATABASE
+// =============================================
+
+async function loadChapters() {
+
+    chaptersData = [];
+
+    // Chapters are already attached to their volumes by the API.
+    // We simply collect them from each volume.
+
+    volumesData.forEach(volume => {
+
+        if (Array.isArray(volume.chapters)) {
+
+            volume.chapters.forEach(chapter => {
+
+                chaptersData.push({
+                    ...chapter,
+                    volume_number: volume.volume_number,
+                    volume_title: volume.title
+                });
+
+            });
+
+        }
+
+    });
+
+    // Sort chapters by volume number and chapter number
+
+    chaptersData.sort((a, b) => {
+
+        if (a.volume_number !== b.volume_number) {
+            return a.volume_number - b.volume_number;
+        }
+
+        return a.chapter_number - b.chapter_number;
+
+    });
+
+}
+
+// =============================================
+// CREATE VOLUME CARD
+// =============================================
+
+function createVolumeCard(volume, index) {
+
+    const card = document.createElement("article");
+    card.className = "edition-card";
+
+    const volumeNumber = volume.volume_number ?? (index + 1);
+    const volumeTitle = volume.title || `Volume ${volumeNumber}`;
+
+    card.innerHTML = `
+
+        <div class="edition-number">
+            VOL. ${escapeHTML(volumeNumber)}
+        </div>
+
+        <h3>${escapeHTML(volumeTitle)}</h3>
+
+        <p>
+            ${escapeHTML(mangaData.title)}<br>
+            Digital edition listing
+        </p>
+
+        <div class="edition-bottom">
+
+            <span class="edition-price">
+                ₹${escapeHTML(volume.price ?? 0)}
+            </span>
+
+            <div class="edition-actions">
+
+                <button class="action-button preview-button" type="button">
+                    PREVIEW
+                </button>
+
+                <button class="action-button primary purchase-button" type="button">
+                    PURCHASE
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+    card.querySelector(".preview-button").addEventListener("click", () => {
+
+        alert(
+            `Sample preview for ${mangaData.title} - ${volumeTitle}.\n\n` +
+            "The sample reader will be implemented later."
+        );
+
+    });
+
+    card.querySelector(".purchase-button").addEventListener("click", () => {
+
+        alert(
+            "Demo purchase only.\n\n" +
+            "Payment functionality is not connected yet."
+        );
+
+    });
+
+    return card;
+
+}
+
+// =============================================
+// CREATE CHAPTER CARD
+// =============================================
+
+function createChapterCard(chapter, index) {
+
+    const card = document.createElement("article");
+    card.className = "edition-card";
+
+    const chapterNumber = chapter.chapter_number ?? (index + 1);
+    const chapterTitle = chapter.title || `Chapter ${chapterNumber}`;
+    const volumeNumber = chapter.volume_number ?? "—";
+
+    card.innerHTML = `
+
+        <div class="edition-number">
+            CH. ${escapeHTML(chapterNumber)}
+        </div>
+
+        <h3>${escapeHTML(chapterTitle)}</h3>
+
+        <p>
+            ${escapeHTML(mangaData.title)}<br>
+            <strong>Volume ${escapeHTML(volumeNumber)}</strong><br>
+            Digital chapter listing
+        </p>
+
+        <div class="edition-bottom">
+
+            <span class="edition-price">
+                ₹${escapeHTML(chapter.price ?? 0)}
+            </span>
+
+            <div class="edition-actions">
+
+                <button class="action-button preview-button" type="button">
+                    PREVIEW
+                </button>
+
+                <button class="action-button primary purchase-button" type="button">
+                    PURCHASE
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+    card.querySelector(".preview-button").addEventListener("click", () => {
+
+        alert(
+            `Sample preview for ${mangaData.title} - ${chapterTitle} (Volume ${volumeNumber}).\n\n` +
+        "The sample reader will be implemented later."
+        );
+
+    });
+
+    card.querySelector(".purchase-button").addEventListener("click", () => {
+
+        alert(
+            "Demo purchase only.\n\n" +
+            "Payment functionality is not connected yet."
+        );
+
+    });
+
+    return card;
+
+}
+
+// =============================================
+// CREATE CHAPTER CARD
+// =============================================
+
+function renderItems() {
+
+    itemsGrid.innerHTML = "";
+
+    // =============================================
+    // VOLUMES TAB
+    // =============================================
+
+    if (activeTab === "volumes") {
+
+        if (!volumesData.length) {
+
+            const empty = document.createElement("div");
+            empty.className = "empty-message";
+
+            empty.innerHTML = `
+                <h3>NO VOLUMES AVAILABLE</h3>
+                <p>Volumes for this series have not been added yet.</p>
+            `;
+
+            itemsGrid.appendChild(empty);
+            return;
+        }
+
+        volumesData.forEach((volume, index) => {
+
+            const card = createVolumeCard(volume, index);
+            itemsGrid.appendChild(card);
+
+        });
+
+        return;
+    }
+
+    // =============================================
+    // CHAPTERS TAB
+    // =============================================
+
+    if (!chaptersData.length) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-message";
+
+        empty.innerHTML = `
+            <h3>NO CHAPTERS AVAILABLE</h3>
+            <p>Chapter listings have not been added yet.</p>
+        `;
+
+        itemsGrid.appendChild(empty);
+        return;
+    }
+
+    // Group chapters by volume
+
+    const groupedChapters = {};
+
+    chaptersData.forEach(chapter => {
+
+        const volumeNumber = chapter.volume_number ?? 0;
+
+        if (!groupedChapters[volumeNumber]) {
+            groupedChapters[volumeNumber] = [];
+        }
+
+        groupedChapters[volumeNumber].push(chapter);
+
+    });
+
+    // Create a section for each volume
+
+    Object.keys(groupedChapters)
+        .sort((a, b) => Number(a) - Number(b))
+        .forEach(volumeNumber => {
+
+            const section = document.createElement("section");
+            section.className = "chapter-volume-section";
+
+            section.innerHTML = `
+                <div class="chapter-volume-heading">
+                    <h2>VOLUME ${escapeHTML(volumeNumber)}</h2>
+                    <span>${groupedChapters[volumeNumber].length} CHAPTERS</span>
+                </div>
+            `;
+
+            const chapterGrid = document.createElement("div");
+chapterGrid.className = "chapter-grid";
+
+            groupedChapters[volumeNumber].forEach((chapter, index) => {
+
+                const card = createChapterCard(chapter, index);
+                chapterGrid.appendChild(card);
+
+            });
+
+            section.appendChild(chapterGrid);
+            itemsGrid.appendChild(section);
+
+        });
+
+}
+
+// =============================================
+// TAB SWITCHING
+// =============================================
+
+function selectTab(tab) {
+
+    activeTab = tab;
+
+    volumesTab.classList.toggle("active", tab === "volumes");
+    chaptersTab.classList.toggle("active", tab === "chapters");
+
+    renderItems();
+
+}
+
+volumesTab.addEventListener("click", () => selectTab("volumes"));
+chaptersTab.addEventListener("click", () => selectTab("chapters"));
+
+
+// =============================================
+// ERROR DISPLAY
+// =============================================
+
+function showError(message) {
+
+    itemsGrid.innerHTML = "";
+
+    const error = document.createElement("div");
+    error.className = "empty-message";
+
+    error.innerHTML = `
+        <h3>OOPS! SOMETHING WENT WRONG.</h3>
+        <p>${escapeHTML(message)}</p>
+        <button class="action-button primary" onclick="location.reload()">
+            TRY AGAIN
+        </button>
+    `;
+
+    itemsGrid.appendChild(error);
+
+    document.getElementById("seriesTitle").textContent = "Series unavailable";
+    document.getElementById("coverTitle").textContent = "NOT FOUND";
+
+}
+
+
+// =============================================
+// MOBILE NAVIGATION
+// =============================================
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+
+    const open = navLinks.classList.toggle("open");
+
+    menuButton.setAttribute("aria-expanded", String(open));
+
+});
+
+
+// =============================================
+// START
+// =============================================
+
+loadMangaDetails();
+
+</script>
+
+</body>
+</html>

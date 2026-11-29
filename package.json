@@ -1,0 +1,33 @@
+{
+  "name": "digitallibrary",
+  "version": "1.0.0",
+  "description": "The Forbidden Archive - Digital Library and Reading Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "digital-library",
+    "books",
+    "manga",
+    "comics",
+    "reading-platform"
+  ],
+  "author": "Srishti Mallick",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.21.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.8",
+    "express": "^5.3.0",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.24.6",
+    "razorpay": "^2.9.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

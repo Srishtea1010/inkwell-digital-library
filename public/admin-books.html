@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books | INKWELL</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ivory: #F7F5F0;
+            --espresso: #29251F;
+            --sage: #89927A;
+            --beige: #E9E3D8;
+            --taupe: #A69A88;
+            --white: #FFFFFF;
+            --red: #B85C5C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--ivory);
+            color: var(--espresso);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--espresso);
+            color: var(--white);
+            padding: 30px 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 4px;
+            margin-bottom: 6px;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            color: #C7BDAF;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-title {
+            margin: 45px 0 15px;
+            color: #A69A88;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #D6D0C7;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #403A32;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #494239;
+            padding-top: 20px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--sage);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+        }
+
+        .admin-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .admin-role {
+            color: #B6ADA0;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .logout {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #5B5145;
+            background: transparent;
+            color: #D6D0C7;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #403A32;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 45px;
+            max-width: 1700px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            font-weight: 500;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-dark {
+            background: var(--espresso);
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background: #463E34;
+        }
+
+        .btn-light {
+            background: var(--beige);
+            color: var(--espresso);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #E8E2D9;
+            padding: 23px;
+            border-radius: 12px;
+        }
+
+        .stat-label {
+            color: #83796D;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #E8E2D9;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500;
+        }
+
+        .search-box {
+            width: 280px;
+            max-width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #E4DED6;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .search-box:focus {
+            border-color: var(--sage);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 13px;
+            color: #8B8175;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: #FAF9F6;
+            border-bottom: 1px solid #EAE5DD;
+        }
+
+        td {
+            padding: 15px 13px;
+            font-size: 12px;
+            border-bottom: 1px solid #F0ECE6;
+        }
+
+        .book-title {
+            font-weight: 600;
+        }
+
+        .book-author {
+            color: #958A7D;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .genre-tag {
+            display: inline-block;
+            background: #F0EEE8;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .status {
+            color: #60734E;
+            background: #EEF1E9;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-btn {
+            border: 1px solid #E5DED5;
+            background: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .action-btn:hover {
+            background: #F5F2ED;
+        }
+
+        .delete-btn {
+            color: var(--red);
+            border-color: #EBD7D7;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #94897D;
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--espresso);
+            font-weight: 500;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(41, 37, 31, 0.55);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--ivory);
+            width: 650px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 13px;
+            padding: 30px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 500;
+        }
+
+        .close-modal {
+            border: none;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+            color: var(--espresso);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DED8CF;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--sage);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-message {
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            color: #887E72;
+            font-size: 11px;
+        }
+
+        @media(max-width: 1000px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                padding: 30px 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .nav-title {
+                margin-top: 20px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 25px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 25px 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div>
+            <div class="brand">INKWELL</div>
+            <div class="brand-sub">Administrator Panel</div>
+        </div>
+
+        <div class="nav-title">Management</div>
+
+        <a href="admin-dashboard.html" class="nav-link">Overview</a>
+        <a href="admin-books.html" class="nav-link active">Books</a>
+        <a href="#" class="nav-link">Manga & Comics</a>
+        <a href="#" class="nav-link">Purchases</a>
+        <a href="#" class="nav-link">Readers</a>
+        <a href="#" class="nav-link">Transactions</a>
+        <a href="#" class="nav-link">Settings</a>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar" id="adminAvatar">AD</div>
+                <div>
+                    <div class="admin-name" id="adminName">Administrator</div>
+                    <div class="admin-role">System Admin</div>
+                </div>
+            </div>
+
+            <button class="logout" id="adminLogoutBtn">Sign Out</button>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">Library Inventory</div>
+                <h1>Book Management</h1>
+            </div>
+
+            <div class="top-actions">
+                <button class="btn btn-light" id="refreshBooksBtn">Refresh</button>
+                <button class="btn btn-dark" id="addBookBtn">+ Add New Book</button>
+            </div>
+        </header>
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-label">Total Books</div>
+                <div class="stat-number" id="bookTotal">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Available Books</div>
+                <div class="stat-number" id="availableTotal">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Genres</div>
+                <div class="stat-number" id="genreTotal">0</div>
+            </div>
+
+        </section>
+
+
+        <section class="section-card">
+
+            <div class="section-heading">
+                <h2>Library Collection</h2>
+                <input type="text" class="search-box" id="bookSearch" placeholder="Search title, author or genre...">
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Genre</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookTableBody">
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <h3>Loading books...</h3>
+                                    <p>Your library collection will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination">
+                <span id="bookResultCount">Loading collection...</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ADD / EDIT BOOK MODAL -->
+
+    <div class="modal" id="bookModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Book</h2>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+
+            <form id="bookForm">
+
+                <input type="hidden" id="bookId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="bookTitle">Book Title *</label>
+                        <input type="text" id="bookTitle" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookAuthor">Author *</label>
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookGenre">Genre *</label>
+                        <select id="bookGenre" required>
+                            <option value="">Select Genre</option>
+                            <option>Education & Academics</option>
+                            <option>Romance</option>
+                            <option>Dark Romance</option>
+                            <option>Crime & Mystery</option>
+                            <option>Thriller & Suspense</option>
+                            <option>Fiction & Fantasy</option>
+                            <option>Motivational & Self-help</option>
+                            <option>History & Mythology</option>
+                            <option>Psychology & Philosophy</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookPrice">Price (₹) *</label>
+                        <input type="number" id="bookPrice" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookYear">Publication Year</label>
+                        <input type="number" id="bookYear" min="0" max="2100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookCover">Cover Image URL</label>
+                        <input type="text" id="bookCover" placeholder="https://example.com/cover.jpg">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="bookDescription">Description</label>
+                        <textarea id="bookDescription" placeholder="Write a brief description of the book..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-message" id="bookFormMessage"></div>
+
+                <div class="form-footer">
+                    <button type="button" class="btn btn-light" id="cancelBookBtn">Cancel</button>
+                    <button type="submit" class="btn btn-dark" id="saveBookBtn">Save Book</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

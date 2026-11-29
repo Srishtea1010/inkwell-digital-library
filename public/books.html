@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the INKWELL digital library. Discover classics, fiction, romance, mysteries and more.">
+
+    <title>Explore Books | INKWELL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --ivory: #F7F5F0;
+            --white: #FFFFFF;
+            --espresso: #29251F;
+            --sage: #89927A;
+            --sage-light: #E8EBE3;
+            --beige: #E9E3D8;
+            --taupe: #A69A88;
+            --muted: #777168;
+            --border: #E4DED3;
+        }
+
+        body {
+            background: var(--ivory);
+            color: var(--espresso);
+        }
+
+        /* NAVIGATION */
+
+        .book-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            min-height: 82px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            background: rgba(247,245,240,.96);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: var(--espresso);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            font-family: Georgia, serif;
+            font-size: 37px;
+        }
+
+        .brand-name {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            display: block;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .book-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .book-nav-links a {
+            color: var(--espresso);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .book-nav-links a:hover,
+        .book-nav-links a.active {
+            color: var(--sage);
+        }
+
+        .nav-explore {
+            padding: 11px 17px;
+            border: 1px solid var(--espresso);
+        }
+
+        .menu-toggle {
+            display: none;
+            padding: 9px 13px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            font-size: 19px;
+        }
+
+        /* HERO */
+
+        .book-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 85px 8% 95px;
+            background: var(--beige);
+        }
+
+        .book-hero::after {
+            content: "INKWELL";
+            position: absolute;
+            right: -30px;
+            bottom: -75px;
+            color: rgba(41,37,31,.035);
+            font-family: Georgia, serif;
+            font-size: clamp(130px, 24vw, 300px);
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .breadcrumb {
+            margin-bottom: 35px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .breadcrumb a {
+            color: var(--sage);
+            text-decoration: none;
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .book-hero h1 {
+            margin: 17px 0;
+            color: var(--espresso);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 8vw, 95px);
+            font-weight: 500;
+            line-height: .98;
+        }
+
+        .book-hero h1 span {
+            color: var(--sage);
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 550px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .hero-caption {
+            display: inline-block;
+            margin-top: 35px;
+            padding-top: 14px;
+            border-top: 1px solid var(--taupe);
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* CATALOGUE */
+
+        .catalogue-content {
+            width: min(1250px, 88%);
+            margin: auto;
+            padding: 75px 0 90px;
+        }
+
+        .catalogue-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 32px;
+        }
+
+        .catalogue-heading h2 {
+            margin-top: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 500;
+        }
+
+        .catalogue-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* SEARCH */
+
+        .search-form {
+            display: flex;
+            width: min(100%, 680px);
+            margin-bottom: 35px;
+            background: var(--white);
+            border: 1px solid var(--border);
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 16px 19px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--espresso);
+            font-size: 12px;
+        }
+
+        .search-form input:focus {
+            box-shadow: inset 0 0 0 1px var(--sage);
+        }
+
+        .search-form button {
+            padding: 0 25px;
+            border: none;
+            background: var(--espresso);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .search-form button:hover {
+            background: var(--sage);
+        }
+
+        /* FILTERS */
+
+        .catalogue-controls {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 23px 0;
+            margin-bottom: 35px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .genre-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 13px;
+        }
+
+        .genre-filter {
+            padding: 9px 15px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-size: 10px;
+            transition: .2s;
+        }
+
+        .genre-filter:hover,
+        .genre-filter.active {
+            border-color: var(--sage);
+            background: var(--sage-light);
+            color: var(--espresso);
+        }
+
+        .sort-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .sort-control select {
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--espresso);
+            font-size: 11px;
+        }
+
+        /* BOOK GRID */
+
+        .catalogue-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .book-card {
+            min-width: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border: 1px solid var(--border);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(41,37,31,.09);
+        }
+
+        .book-cover {
+            position: relative;
+            aspect-ratio: .78;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            background: var(--sage-light);
+        }
+
+        .book-card:nth-child(4n+2) .book-cover {
+            background: #EDE6DC;
+        }
+
+        .book-card:nth-child(4n+3) .book-cover {
+            background: #E9E8DF;
+        }
+
+        .book-card:nth-child(4n+4) .book-cover {
+            background: #F0E5E1;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .book-card:hover .book-cover img {
+            transform: scale(1.04);
+        }
+
+        .book-cover-placeholder {
+            width: 82%;
+            height: 90%;
+            padding: 20px 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #F9F7F1;
+            border: 1px solid rgba(41,37,31,.18);
+            box-shadow: 5px 6px 0 rgba(41,37,31,.12);
+        }
+
+        .placeholder-mark {
+            margin-bottom: 20px;
+            color: var(--sage);
+            font-family: Georgia, serif;
+            font-size: 34px;
+        }
+
+        .placeholder-title {
+            color: var(--espresso);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(17px, 2vw, 27px);
+            font-weight: 700;
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+        }
+
+        .placeholder-line {
+            width: 35px;
+            height: 1px;
+            margin-top: 18px;
+            background: var(--taupe);
+        }
+
+        .book-card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .book-genre {
+            margin-bottom: 12px;
+            color: var(--sage);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .book-title {
+            margin: 0 0 6px;
+            color: var(--espresso);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .book-author {
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .book-description {
+            display: -webkit-box;
+            overflow: hidden;
+            margin-bottom: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+
+        .book-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .book-price {
+            color: var(--espresso);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .book-details-button {
+            padding: 9px 12px;
+            border: 1px solid var(--espresso);
+            background: transparent;
+            color: var(--espresso);
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .book-details-button:hover {
+            background: var(--espresso);
+            color: white;
+        }
+
+        .catalogue-message {
+            grid-column: 1 / -1;
+            padding: 55px 20px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            text-align: center;
+        }
+
+        .catalogue-message h2 {
+            margin-bottom: 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 500;
+        }
+
+        .catalogue-message p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* NOTE AND FOOTER */
+
+        .library-note {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-top: 65px;
+            padding: 28px 32px;
+            background: var(--sage-light);
+        }
+
+        .note-symbol {
+            color: var(--sage);
+            font-family: Georgia, serif;
+            font-size: 45px;
+        }
+
+        .library-note strong {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+        }
+
+        .library-note p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .book-footer {
+            padding: 35px 6%;
+            background: var(--espresso);
+            color: var(--ivory);
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            letter-spacing: 2px;
+        }
+
+        .book-footer p {
+            margin-top: 8px;
+            color: #C5BEB2;
+            font-size: 10px;
+        }
+
+        .book-footer small {
+            display: block;
+            margin-top: 18px;
+            color: #A69A88;
+            font-size: 9px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1050px) {
+            .catalogue-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 760px) {
+            .book-navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .book-nav-links {
+                display: none;
+                width: 100%;
+                padding: 15px 0;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .book-nav-links.open {
+                display: flex;
+            }
+
+            .book-hero {
+                padding: 65px 7%;
+            }
+
+            .catalogue-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .catalogue-controls {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .catalogue-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .book-card-content {
+                padding: 14px;
+            }
+
+            .book-title {
+                font-size: 22px;
+            }
+
+            .library-note {
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 460px) {
+            .catalogue-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form button {
+                min-height: 45px;
+            }
+
+            .book-cover {
+                aspect-ratio: 1 / .85;
+            }
+
+            .library-note {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="book-navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-mark">i.</span>
+        <span>
+            <span class="brand-name">INKWELL</span>
+            <span class="brand-subtitle">DIGITAL LIBRARY</span>
+        </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            type="button" aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+    <nav class="book-nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/#categories">Categories</a>
+        <a href="books.html" class="active">Books</a>
+        <a href="manga.html">Manga &amp; Comics</a>
+        <a href="/#about">About</a>
+        <a href="books.html" class="nav-explore">Explore Library ↗</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <section class="book-hero">
+
+        <div class="hero-inner">
+
+            <p class="breadcrumb">
+                <a href="/">Home</a> &nbsp; / &nbsp; The Collection
+            </p>
+
+            <p class="eyebrow">A WORLD BETWEEN THE COVERS</p>
+
+            <h1>
+                Find your next<br>
+                <span>chapter.</span>
+            </h1>
+
+            <p class="hero-description">
+                From timeless classics to stories that stay with you,
+                discover books worth getting lost in. Explore new ideas,
+                familiar feelings and worlds waiting to be found.
+            </p>
+
+            <span class="hero-caption">
+                THOUGHTFULLY CURATED · ENDLESSLY DISCOVERABLE
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <section class="catalogue-content">
+
+        <div class="catalogue-heading">
+
+            <div>
+                <p class="eyebrow">THE INKWELL COLLECTION</p>
+                <h2>Stories &amp; Ideas</h2>
+            </div>
+
+            <p class="catalogue-count" id="bookCount"
+               aria-live="polite">Loading books...</p>
+
+        </div>
+
+
+        <form class="search-form" id="searchForm">
+
+            <input
+                type="search"
+                id="bookSearch"
+                placeholder="Search by title, author or genre..."
+                aria-label="Search books"
+                autocomplete="off">
+
+            <button type="submit">Search →</button>
+
+        </form>
+
+
+        <div class="catalogue-controls">
+
+            <div>
+                <p class="eyebrow">BROWSE BY GENRE</p>
+
+                <div class="genre-filters" id="genreFilters">
+                    <button class="genre-filter active"
+                            type="button" data-genre="all">
+                        All Books
+                    </button>
+                </div>
+            </div>
+
+            <label class="sort-control">
+                Sort by
+
+                <select id="sortBooks">
+                    <option value="default">Recently Added</option>
+                    <option value="title-asc">Title: A–Z</option>
+                    <option value="title-desc">Title: Z–A</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="year-desc">Newest Publication</option>
+                    <option value="year-asc">Oldest Publication</option>
+                </select>
+            </label>
+
+        </div>
+
+
+        <div class="catalogue-grid" id="booksGrid">
+
+            <div class="catalogue-message">
+                <h2>Turning the pages...</h2>
+                <p>Gathering your next favourite reads.</p>
+            </div>
+
+        </div>
+
+
+        <aside class="library-note">
+
+            <span class="note-symbol">i.</span>
+
+            <div>
+                <strong>A note from INKWELL</strong>
+
+                <p>
+                    Book information is retrieved from the library database.
+                    This demonstration does not process real payments
+                    or provide digital downloads.
+                </p>
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<footer class="book-footer">
+
+    <div class="footer-brand">INKWELL</div>
+
+    <p>Every page holds a universe.</p>
+
+    <small>© 2026 INKWELL Digital Library</small>
+
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const grid = document.getElementById("booksGrid");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("bookSearch");
+    const sortSelect = document.getElementById("sortBooks");
+    const genreFilters = document.getElementById("genreFilters");
+    const bookCount = document.getElementById("bookCount");
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    let allBooks = [];
+    let selectedGenre = "all";
+    let searchTerm = "";
+
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+
+    function formatPrice(price) {
+        const amount = Number(price);
+        return Number.isFinite(amount) ? amount.toFixed(2) : "0.00";
+    }
+
+
+    function getCover(book) {
+
+        if (book.cover_image) {
+
+            return `
+                <img
+                    src="${escapeHTML(book.cover_image)}"
+                    alt="${escapeHTML(book.title)} cover"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+
+                <div class="book-cover-placeholder" style="display:none">
+                    <span class="placeholder-mark">i.</span>
+                    <span class="placeholder-title">${escapeHTML(book.title || "Untitled")}</span>
+                    <span class="placeholder-line"></span>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="book-cover-placeholder">
+                <span class="placeholder-mark">i.</span>
+                <span class="placeholder-title">${escapeHTML(book.title || "Untitled")}</span>
+                <span class="placeholder-line"></span>
+            </div>
+        `;
+    }
+
+
+    function renderBooks(books) {
+
+        if (!books.length) {
+
+            grid.innerHTML = `
+                <div class="catalogue-message">
+                    <h2>No stories found.</h2>
+                    <p>Try another search or explore a different genre.</p>
+                </div>
+            `;
+
+            bookCount.textContent = "0 books found";
+            return;
+        }
+
+
+        grid.innerHTML = books.map(book => {
+
+            const id = encodeURIComponent(book.id);
+
+            return `
+                <article class="book-card">
+
+                    <div class="book-cover">
+                        ${getCover(book)}
+                    </div>
+
+                    <div class="book-card-content">
+
+                        <p class="book-genre">
+                            ${escapeHTML(book.genre || "Literature")}
+                        </p>
+
+                        <h3 class="book-title">
+                            ${escapeHTML(book.title || "Untitled")}
+                        </h3>
+
+                        <p class="book-author">
+                            By ${escapeHTML(book.author || "Unknown Author")}
+                        </p>
+
+                        <p class="book-description">
+                            ${escapeHTML(book.description ||
+                                "Discover a story waiting to be explored.")}
+                        </p>
+
+                        <div class="book-card-footer">
+
+                            <span class="book-price">
+                                ₹${formatPrice(book.price)}
+                            </span>
+
+                            <a class="book-details-button"
+                               href="book-details.html?id=${id}">
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+            `;
+
+        }).join("");
+
+
+        bookCount.textContent =
+            `${books.length} ${books.length === 1 ? "book" : "books"} found`;
+    }
+
+
+    function renderGenreFilters() {
+
+        const genres = [...new Set(
+            allBooks.map(book => book.genre).filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b));
+
+
+        genreFilters.innerHTML = `
+            <button class="genre-filter ${selectedGenre === "all" ? "active" : ""}"
+                    type="button" data-genre="all">
+                All Books
+            </button>
+
+            ${genres.map(genre => `
+                <button
+                    class="genre-filter ${selectedGenre === genre ? "active" : ""}"
+                    type="button"
+                    data-genre="${escapeHTML(genre)}">
+                    ${escapeHTML(genre)}
+                </button>
+            `).join("")}
+        `;
+    }
+
+
+    function applyFilters() {
+
+        let filtered = allBooks.filter(book => {
+
+            const matchesGenre =
+                selectedGenre === "all" ||
+                book.genre === selectedGenre;
+
+            const query = searchTerm.toLowerCase();
+
+            const matchesSearch =
+                String(book.title || "").toLowerCase().includes(query) ||
+                String(book.author || "").toLowerCase().includes(query) ||
+                String(book.genre || "").toLowerCase().includes(query) ||
+                String(book.description || "").toLowerCase().includes(query);
+
+            return matchesGenre && matchesSearch;
+        });
+
+
+        switch (sortSelect.value) {
+
+            case "title-asc":
+                filtered.sort((a, b) =>
+                    String(a.title || "").localeCompare(String(b.title || "")));
+                break;
+
+            case "title-desc":
+                filtered.sort((a, b) =>
+                    String(b.title || "").localeCompare(String(a.title || "")));
+                break;
+
+            case "price-asc":
+                filtered.sort((a, b) =>
+                    Number(a.price || 0) - Number(b.price || 0));
+                break;
+
+            case "price-desc":
+                filtered.sort((a, b) =>
+                    Number(b.price || 0) - Number(a.price || 0));
+                break;
+
+            case "year-desc":
+                filtered.sort((a, b) =>
+                    Number(b.published_year || 0) - Number(a.published_year || 0));
+                break;
+
+            case "year-asc":
+                filtered.sort((a, b) =>
+                    Number(a.published_year || 0) - Number(b.published_year || 0));
+                break;
+
+            default:
+                filtered.sort((a, b) =>
+                    Number(b.id || 0) - Number(a.id || 0));
+        }
+
+        renderBooks(filtered);
+    }
+
+
+    async function loadBooks() {
+
+        try {
+
+            const response = await fetch("/api/books");
+
+            if (!response.ok) {
+                throw new Error(`Server returned ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (!data.success || !Array.isArray(data.books)) {
+                throw new Error("Unexpected response from the server.");
+            }
+
+            allBooks = data.books;
+
+
+            const params = new URLSearchParams(window.location.search);
+            const requestedCategory = params.get("category");
+
+            if (requestedCategory &&
+                allBooks.some(book =>
+                    String(book.genre || "").toLowerCase() ===
+                    requestedCategory.toLowerCase())) {
+
+                selectedGenre = allBooks.find(book =>
+                    String(book.genre || "").toLowerCase() ===
+                    requestedCategory.toLowerCase()).genre;
+            }
+
+
+            renderGenreFilters();
+            applyFilters();
+
+        } catch (error) {
+
+            console.error("Unable to load books:", error);
+
+            grid.innerHTML = `
+                <div class="catalogue-message">
+                    <h2>The shelves are temporarily unavailable.</h2>
+                    <p>Check that the server is running and refresh the page.</p>
+                </div>
+            `;
+
+            bookCount.textContent = "Unable to load books";
+        }
+    }
+
+
+    searchForm.addEventListener("submit", event => {
+        event.preventDefault();
+        searchTerm = searchInput.value.trim();
+        applyFilters();
+    });
+
+
+    searchInput.addEventListener("input", () => {
+        searchTerm = searchInput.value.trim();
+        applyFilters();
+    });
+
+
+    sortSelect.addEventListener("change", applyFilters);
+
+
+    genreFilters.addEventListener("click", event => {
+
+        const button = event.target.closest("[data-genre]");
+
+        if (!button) return;
+
+        selectedGenre = button.dataset.genre;
+
+        renderGenreFilters();
+        applyFilters();
+    });
+
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = navLinks.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+
+    loadBooks();
+
+});
+</script>
+
+</body>
+</html>

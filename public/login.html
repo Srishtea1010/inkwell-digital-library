@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | INKWELL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ivory: #F7F5F0;
+            --espresso: #29251F;
+            --sage: #89927A;
+            --beige: #E9E3D8;
+            --taupe: #A69A88;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--ivory);
+            color: var(--espresso);
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            height: 78px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .logo {
+            color: var(--espresso);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: var(--espresso);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav-link:hover {
+            color: var(--sage);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 460px;
+            background: var(--white);
+            padding: 48px;
+            border: 1px solid var(--beige);
+            box-shadow: 0 15px 45px rgba(41, 37, 31, 0.05);
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 45px;
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #777168;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid var(--beige);
+            background: var(--ivory);
+            color: var(--espresso);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--sage);
+        }
+
+        input::placeholder {
+            color: #aaa49a;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--sage);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 49px;
+            margin-top: 9px;
+            background: var(--espresso);
+            color: var(--white);
+            border: none;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--sage);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            margin-top: 18px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            background: #f8e9e7;
+            color: #9b3939;
+        }
+
+        .message.success {
+            display: block;
+            background: #edf2e9;
+            color: #536548;
+        }
+
+        .register-text {
+            margin-top: 27px;
+            text-align: center;
+            color: #777168;
+            font-size: 12px;
+        }
+
+        .register-text a {
+            color: var(--sage);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: #918a80;
+            font-size: 11px;
+            border-top: 1px solid var(--beige);
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                padding: 0 6%;
+            }
+
+            .login-container {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">INKWELL</a>
+        <a href="index.html" class="nav-link">← Back to Home</a>
+    </nav>
+
+    <main>
+        <section class="login-container">
+
+            <p class="eyebrow">Welcome back</p>
+
+            <h1>Return to your stories.</h1>
+
+            <p class="subtitle">
+                Sign in to continue exploring your personal
+                collection of books and stories.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        maxlength="150"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >SHOW</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="loginBtn">
+                    Sign In
+                </button>
+
+                <div id="formMessage" class="message" role="alert"></div>
+
+            </form>
+
+            <p class="register-text">
+                New to INKWELL?
+                <a href="register.html">Create an account</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer>
+        © 2026 INKWELL. Every page holds a universe.
+    </footer>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
