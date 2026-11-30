@@ -726,14 +726,11 @@
                 const purchaseButton =
                     document.getElementById("purchaseButton");
 
-                if (purchaseButton && Number(book.is_available) === 1) {
-                    purchaseButton.addEventListener("click", () => {
-                        alert(
-                            "Thank you for exploring INKWELL!\n\n" +
-                            "The purchase system is currently a demonstration."
-                        );
-                    });
-                }
+               if (purchaseButton && Number(book.is_available) === 1) {
+    purchaseButton.addEventListener("click", () => {
+        window.location.href = `billing.html?id=${encodeURIComponent(book.id)}`;
+    });
+}
 
             }
 
