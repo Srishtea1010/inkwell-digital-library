@@ -562,143 +562,189 @@
     </footer>
 
 
-    <script>
+   <script>
+document.addEventListener("DOMContentLoaded", () => {
 
-        document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
 
-            const params = new URLSearchParams(window.location.search);
-            const bookId = params.get("id");
+    const bookId = params.get("id");
 
-            const form = document.getElementById("billingForm");
-            const billingContainer = document.getElementById("billingContainer");
-            const confirmation = document.getElementById("confirmation");
+    // Identify the item from URL parameters
+    const itemType = params.get("type") ||
+        (params.has("title") ? "manga" : "book");
 
-            let selectedBook = null;
+    const form = document.getElementById("billingForm");
+    const billingContainer = document.getElementById("billingContainer");
+    const confirmation = document.getElementById("confirmation");
+
+    let selectedItem = null;
 
 
-            async function loadBook() {
+    // DISPLAY ITEM DETAILS
+    function displayItem() {
 
-                if (!bookId || !/^\d+$/.test(bookId)) {
-                    showError();
-                    return;
-                }
+        document.getElementById("bookTitle").textContent =
+            selectedItem.title || "Untitled";
 
-                try {
+        document.getElementById("bookAuthor").textContent =
+            "By " + (selectedItem.author || "Unknown Author");
 
-                    const response = await fetch(
-                        `/api/books/${encodeURIComponent(bookId)}`
-                    );
+        const price = Number(selectedItem.price) || 0;
 
-                    if (!response.ok) {
-                        throw new Error("Book not found");
-                    }
+        document.getElementById("bookPrice").textContent =
+            "₹" + price.toFixed(2);
 
-                    const data = await response.json();
+        document.getElementById("totalPrice").textContent =
+            "₹" + price.toFixed(2);
+    }
 
-                    if (!data.success || !data.book) {
-                        throw new Error("Book not found");
-                    }
 
-                    selectedBook = data.book;
+    // SHOW ERROR
+    function showError() {
 
-                    document.getElementById("bookTitle").textContent =
-                        selectedBook.title || "Untitled";
+        billingContainer.innerHTML = `
+            <section style="
+                grid-column: 1 / -1;
+                text-align: center;
+                padding: 60px 20px;
+                background: white;
+            ">
+                <h2 style="
+                    font-family: 'Cormorant Garamond', serif;
+                    font-size: 36px;
+                ">Item Not Found</h2>
 
-                    document.getElementById("bookAuthor").textContent =
-                        "By " + (selectedBook.author || "Unknown Author");
+                <p style="margin: 15px 0; color: #777168;">
+                    We couldn't retrieve this item.
+                    Please return to the collection.
+                </p>
 
-                    const price = Number(selectedBook.price) || 0;
+                <a href="${itemType === "manga" ? "manga.html" : "books.html"}"
+                   style="
+                    display: inline-block;
+                    padding: 13px 25px;
+                    background: #29251F;
+                    color: white;
+                    font-size: 11px;
+                ">BACK TO COLLECTION</a>
+            </section>
+        `;
+    }
 
-                    document.getElementById("bookPrice").textContent =
-                        "₹" + price.toFixed(2);
 
-                    document.getElementById("totalPrice").textContent =
-                        "₹" + price.toFixed(2);
+    // LOAD BOOK
+    async function loadBook() {
 
-                } catch (error) {
+        if (!bookId || !/^\d+$/.test(bookId)) {
+            showError();
+            return;
+        }
 
-                    console.error("Billing error:", error);
-                    showError();
+        try {
 
-                }
+            const response = await fetch(
+                `/api/books/${encodeURIComponent(bookId)}`
+            );
 
+            if (!response.ok) {
+                throw new Error("Book not found");
             }
 
+            const data = await response.json();
 
-            function showError() {
-
-                billingContainer.innerHTML = `
-                    <section style="
-                        grid-column: 1 / -1;
-                        text-align: center;
-                        padding: 60px 20px;
-                        background: white;
-                    ">
-                        <h2 style="
-                            font-family: 'Cormorant Garamond', serif;
-                            font-size: 36px;
-                        ">Book Not Found</h2>
-
-                        <p style="margin: 15px 0; color: #777168;">
-                            We couldn't retrieve this book.
-                            Please return to the collection.
-                        </p>
-
-                        <a href="books.html" style="
-                            display: inline-block;
-                            padding: 13px 25px;
-                            background: #29251F;
-                            color: white;
-                            font-size: 11px;
-                        ">BACK TO BOOKS</a>
-                    </section>
-                `;
-
+            if (!data.success || !data.book) {
+                throw new Error("Book not found");
             }
 
+            selectedItem = {
+                ...data.book,
+                type: "book"
+            };
 
-            form.addEventListener("submit", (event) => {
+            displayItem();
 
-                event.preventDefault();
+        } catch (error) {
 
-                if (!selectedBook) {
-                    alert("Please wait while the book details load.");
-                    return;
-                }
+            console.error("Book loading error:", error);
+            showError();
 
-                if (Number(selectedBook.is_available) !== 1) {
-                    alert("Sorry, this book is currently unavailable.");
-                    return;
-                }
-
-                const customerName =
-                    document.getElementById("customerName").value.trim();
-
-                const customerEmail =
-                    document.getElementById("customerEmail").value.trim();
-
-                const price = Number(selectedBook.price) || 0;
-
-                billingContainer.style.display = "none";
-
-                confirmation.style.display = "block";
-
-                document.getElementById("confirmationMessage").textContent =
-                    `Thank you, ${customerName}! Your demo order for "${selectedBook.title}" has been completed successfully. Total: ₹${price.toFixed(2)}. A confirmation would be sent to ${customerEmail}.`;
-
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
-
-            });
+        }
+    }
 
 
-            loadBook();
+    // LOAD MANGA OR COMIC
+    function loadManga() {
 
+        const title = params.get("title");
+        const author = params.get("author");
+        const price = Number(params.get("price"));
+
+        if (
+            !title ||
+            !author ||
+            params.get("price") === null ||
+            !Number.isFinite(price) ||
+            price < 0
+        ) {
+            showError();
+            return;
+        }
+
+        selectedItem = {
+            title: title,
+            author: author,
+            price: price,
+            is_available: 1,
+            type: "manga"
+        };
+
+        displayItem();
+    }
+
+
+    // PLACE DEMO ORDER
+    form.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        if (!selectedItem) {
+            alert("Item details are still loading. Please try again.");
+            return;
+        }
+
+        if (Number(selectedItem.is_available) !== 1) {
+            alert("Sorry, this item is currently unavailable.");
+            return;
+        }
+
+        const customerName =
+            document.getElementById("customerName").value.trim();
+
+        const customerEmail =
+            document.getElementById("customerEmail").value.trim();
+
+        const price = Number(selectedItem.price) || 0;
+
+        billingContainer.style.display = "none";
+        confirmation.style.display = "block";
+
+        document.getElementById("confirmationMessage").textContent =
+            `Thank you, ${customerName}! Your demo order for "${selectedItem.title}" has been completed successfully. Total: ₹${price.toFixed(2)}. A confirmation would be sent to ${customerEmail}.`;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
         });
 
-    </script>
+    });
 
-</body>
-</html>
+
+    // LOAD THE CORRECT ITEM
+    if (itemType === "manga") {
+        loadManga();
+    } else {
+        loadBook();
+    }
+
+});
+</script>

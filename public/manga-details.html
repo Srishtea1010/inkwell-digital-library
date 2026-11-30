@@ -956,7 +956,6 @@ async function loadChapters() {
 // =============================================
 // CREATE VOLUME CARD
 // =============================================
-
 function createVolumeCard(volume, index) {
 
     const card = document.createElement("article");
@@ -1000,28 +999,25 @@ function createVolumeCard(volume, index) {
 
     `;
 
-    card.querySelector(".preview-button").addEventListener("click", () => {
-
-        alert(
-            `Sample preview for ${mangaData.title} - ${volumeTitle}.\n\n` +
-            "The sample reader will be implemented later."
-        );
-
-    });
-
     card.querySelector(".purchase-button").addEventListener("click", () => {
 
-        alert(
-            "Demo purchase only.\n\n" +
-            "Payment functionality is not connected yet."
-        );
+    const billingParams = new URLSearchParams();
 
-    });
+    billingParams.set("type", "manga");
+    billingParams.set("title", `${mangaData.title} - ${volumeTitle}`);
+    billingParams.set("author", mangaData.author || "Unknown");
+    billingParams.set("price", String(volume.price ?? 0));
+
+    const billingURL = new URL("billing.html", window.location.href);
+    billingURL.search = billingParams.toString();
+
+    window.location.assign(billingURL.href);
+
+});
 
     return card;
 
 }
-
 // =============================================
 // CREATE CHAPTER CARD
 // =============================================
